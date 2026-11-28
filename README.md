@@ -1,10 +1,15 @@
-# Inventario de Equipos Tecnológicos — PP1
+# Inventario de Equipos Tecnológicos — Línea Base PP1
 
-Aplicación en Node.js para gestión de inventario de equipos tecnológicos (`RF-01`, `RF-02`, `RF-03` e interfaz web en `ui/`) con validación estricta, almacenamiento volátil en memoria y pruebas con `npm test`.
+API REST en Node.js e interfaz web para el registro, listado y consulta de stock bajo de equipos tecnológicos, gestionados bajo prácticas de Gestión de la Configuración del Software (GCS) y CI/CD con GitHub Actions.
 
-## Instalación limpia y pruebas
+## Requisitos previos
 
-```bash
-npm ci
-npm test
-```
+- Node.js 20+ y npm
+- Docker (para validación de artefactos en entornos staging y producción de laboratorio)
+
+## Instalación y pruebas desde carpeta limpia
+
+1. Descomprimir el paquete y ubicarse en la raíz del proyecto:
+   ```bash
+   cd inventario-pp1
+   ```
