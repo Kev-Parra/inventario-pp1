@@ -11,7 +11,7 @@
 ## 2. Revisión de cambios y PR
 
 - Flujo `feature/registro-equipos` -> `develop` -> `main` (con _Create a merge commit_ en `main`).
-- **Regla de revisión:** un integrante distinto al autor revisa el PR; el autor puede comentar su diff pero no autoaprobarse. _(Si se realizó demostración unipersonal sin revisor externo, registrar aquí ese límite y la decisión docente correspondiente)._
+- **Regla de revisión:** un integrante distinto al autor revisa el PR; el autor puede comentar su diff pero no autoaprobarse.
 
 ## 3. Promoción, rollback y restauración
 

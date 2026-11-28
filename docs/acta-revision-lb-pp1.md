@@ -1,8 +1,7 @@
 # Acta de Revisión y Aprobación de Línea Base — LB-PP1
 
-- **Fecha de revisión:** [Completar fecha]
+- **Fecha de revisión:** 28-11-2026
 - **Línea Base evaluada:** `LB-PP1`
-- **Commit candidato:** `[COMPLETAR SHA]`
 
 ## Lista de verificación de conformidad
 
