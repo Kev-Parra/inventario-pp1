@@ -1,22 +1,9 @@
 {
   "name": "inventario-pp1",
-  "version": "1.0.0",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs",
-    "test": "tests"
-  },
+  "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "express": "^5.3.0"
-  },
-  "devDependencies": {
-    "supertest": "^7.3.2"
+    "start": "node api/server.js",
+    "test": "node --test test/*.test.js"
   }
 }
