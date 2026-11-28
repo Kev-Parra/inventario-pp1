@@ -1,0 +1,115 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inventario de Equipos Tecnologicos</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    form, .filtro { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+    input, button { padding: 0.45rem 0.65rem; }
+    #mensaje { margin: 0.75rem 0; min-height: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Inventario de Equipos Tecnologicos</h1>
+
+  <form id="form-producto">
+    <label for="nombre">Nombre:</label>
+    <input id="nombre" name="nombre" type="text" required />
+
+    <label for="stock">Stock:</label>
+    <input id="stock" name="stock" type="number" min="0" max="2147483647" step="1" required />
+
+    <button type="submit">Registrar</button>
+  </form>
+
+  <div class="filtro">
+    <label for="umbral">Umbral:</label>
+    <input id="umbral" name="umbral" type="number" min="0" max="2147483647" step="1" value="3" />
+
+    <label>
+      <input id="solo-stock-bajo" type="checkbox" />
+      Solo stock bajo
+    </label>
+
+    <button id="btn-consultar" type="button">Consultar</button>
+  </div>
+
+  <p id="mensaje" role="status"></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Stock</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-productos"></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById('form-producto');
+    const nombreInput = document.getElementById('nombre');
+    const stockInput = document.getElementById('stock');
+    const umbralInput = document.getElementById('umbral');
+    const soloStockBajoCheck = document.getElementById('solo-stock-bajo');
+    const btnConsultar = document.getElementById('btn-consultar');
+    const mensajeEl = document.getElementById('mensaje');
+    const tbodyEl = document.getElementById('tabla-productos');
+
+    function renderProductos(items) {
+      tbodyEl.innerHTML = '';
+      for (const item of items) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${item.id}</td><td>${item.nombre}</td><td>${item.stock}</td>`;
+        tbodyEl.appendChild(tr);
+      }
+    }
+
+    async function consultarProductos() {
+      const soloBajo = soloStockBajoCheck.checked;
+      const umbralRaw = umbralInput.value.trim();
+      const url = soloBajo
+        ? `/productos/stock-bajo?umbral=${encodeURIComponent(umbralRaw)}`
+        : '/productos';
+
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) {
+        mensajeEl.textContent = data.error || 'Error al consultar';
+        return;
+      }
+      renderProductos(data);
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const stockNum = Number(stockInput.value);
+      const res = await fetch('/productos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: nombreInput.value,
+          stock: stockNum
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        mensajeEl.textContent = data.error || 'Error al registrar';
+        return;
+      }
+      mensajeEl.textContent = `Registrado: ${data.nombre} (stock ${data.stock})`;
+      nombreInput.value = '';
+      stockInput.value = '';
+      await consultarProductos();
+    });
+
+    btnConsultar.addEventListener('click', consultarProductos);
+    consultarProductos();
+  </script>
+</body>
+</html>
