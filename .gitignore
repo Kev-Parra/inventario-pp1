@@ -1,15 +1,26 @@
-# v0 sandbox internal files
-__v0_runtime_loader.js
-__v0_devtools.tsx
-__v0_jsx-dev-runtime.ts
-.snowflake/
-.v0-trash/
-.vercel/
+# Dependencias y caches
+node_modules/
+.npm/
+.cache/
+coverage/
 
-# Environment variables
-.env*.local
+# Logs y temporales
+npm-debug.log*
+*.tmp
+.tmp/
 
-# Common ignores
-node_modules
-.next/
+# Secretos: solo se versiona .env.example
+.env
+.env.*
+!.env.example
+
+# Artefactos de despliegue generados localmente
+image.tar
+image.tar.sha256
+image-id.txt
+artifact-manifest.json
+recibos/
+
+# Sistema operativo
 .DS_Store
+Thumbs.db

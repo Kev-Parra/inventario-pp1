@@ -1,0 +1,5 @@
+# Normaliza finales de linea: los scripts deben llegar con LF a la VM Linux.
+* text=auto
+*.sh text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
