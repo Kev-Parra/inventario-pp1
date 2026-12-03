@@ -1,0 +1,354 @@
+commit edee089d18d31cd3a593ffe04cf9fb7acbe4bf77
+Author: Leslie Ariana Vera Chuquimarca <leslie.verachu@ug.edu.ec>
+Date:   Wed Dec 2 23:57:41 2026 -0500
+
+    test: pruebas RF-01/RF-02/RF-03 e interfaz (65) en rojo con 404 intencional (CHG-001)
+---
+ docs/matriz-rf-prueba.md |  30 +++++++
+ test/helpers.js          |  33 ++++++++
+ test/inventario.test.js  | 216 +++++++++++++++++++++++++++++++++++++++++++++++
+ test/ui.test.js          |  39 +++++++++
+ 4 files changed, 318 insertions(+)
+
+diff --git a/docs/matriz-rf-prueba.md b/docs/matriz-rf-prueba.md
+new file mode 100644
+index 0000000..f021c17
+--- /dev/null
++++ b/docs/matriz-rf-prueba.md
+@@ -0,0 +1,30 @@
++# Matriz RF – prueba – resultado (LB-PP1)
++
++Fuente de las pruebas: `test/*.test.js`. Resultado: ejecución de `npm test` sobre el commit 3 de CHG-001 (65/65). El log real de cada commit queda en `docs/evidencias/commitN-npm-test.log` y el run de CI se registra en el manifiesto.
++
++| Requisito | Criterio | Pruebas (nombre en `npm test`) | Cant. | Resultado |
++| :--- | :--- | :--- | :---: | :--- |
++| Salud | `/health` 200 con revisión y entorno exactos | `GET /health devuelve estado ok y revision exacta` | 1 | Pasa |
++| RF-01 | Alta válida 201 `{id,nombre,stock}`, trim, espacios internos, acentos, campo `precio` ignorado | `RF-01 valido: caso normal…`, `recorta espacios externos`, `conserva espacios internos`, `acepta acentos y enie`, `ignora campos fuera de alcance` | 5 | Pasa |
++| RF-01 | Fronteras: stock 0 y 2147483647; nombre 1 y 100 puntos de código (ASCII, emoji, tras trim) | `RF-01 valido: frontera stock 0`, `frontera stock maximo`, `frontera nombre de 1…`, `…de 100 caracteres`, `100 puntos de codigo emoji…`, `100 puntos tras recortar…` | 6 | Pasa |
++| RF-01 | Ids consecutivos | `RF-01: ids consecutivos por instancia` | 1 | Pasa |
++| RF-01 | Nombre inválido → 400 sin mutar estado: vacío, espacios, ausente, null, número, arreglo, 101 caracteres, 101 emoji | `RF-01 rechazo: nombre …` | 8 | Pasa |
++| RF-01 | Stock inválido → 400 sin mutar: `"2"`, -1, 1.5, máx+1, booleano, null, ausente, texto, arreglo, objeto, 1e10 | `RF-01 rechazo: stock …` | 11 | Pasa |
++| RF-01 | Cuerpo inválido → 400 sin mutar: JSON mal formado, vacío, arreglo, null, cadena | `RF-01 rechazo: JSON mal formado`, `cuerpo …` | 5 | Pasa |
++| RF-02 | 200 y `[]` vacío; contiene alta; orden; estado intacto tras rechazo; instancias aisladas | `RF-02: …` | 5 | Pasa |
++| RF-03 | Umbral por defecto 5; 3 incluye Router; 1 lo excluye; igualdad; 0; máximo; inventario vacío | `RF-03: …` | 7 | Pasa |
++| RF-03 | Umbral inválido → 400: vacío, negativo, decimal, texto, `03`, `+3`, espacio, `3a`, hex, `1e3`, máx+1, repetido | `RF-03 rechazo umbral …` | 12 | Pasa |
++| RF-03 | Un umbral inválido no modifica el inventario | `RF-03: un umbral invalido no modifica el inventario` | 1 | Pasa |
++| Contrato | Ruta inexistente → 404 JSON | `Ruta inexistente devuelve 404 JSON` | 1 | Pasa |
++| RF-03 UI | `/` sirve la interfaz con umbral 3, *Solo stock bajo* y *Consultar* | `UI: GET / sirve la interfaz…` | 1 | Pasa |
++| RF-03 UI | Router/stock 2 incluido con el umbral inicial de la UI (3) y excluido con 1 | `UI + API: Router/stock 2 incluido…` | 1 | Pasa |
++| **Total** | | | **65** | **65/65** |
++
++## Verificación fuera de `npm test`
++
++| Criterio | Cómo se verifica | Evidencia |
++| :--- | :--- | :--- |
++| Mismo artefacto en staging y producción | `deploy.yml` + `scripts/desplegar.sh` (verifica SHA-256, `image-id.txt` y que staging ejecute la imagen) | Recibos en `docs/evidencias/recibos/` |
++| Aceptación funcional desplegada | `scripts/aceptacion.sh` en 3001 y 3002 | Recibo (`aceptacion: aprobada`) + log del job |
++| Aceptación visible en la interfaz | Navegador en la VM: Router 2 → umbral 3 incluido → umbral 1 excluido | Capturas en `docs/evidencias/` |
++| Rollback y restauración | Despliegue `tipo=rollback` de la imagen del starter y `tipo=restauracion` de la aprobada | Recibos + `/health` con cada revisión |
+diff --git a/test/helpers.js b/test/helpers.js
+new file mode 100644
+index 0000000..0c9cb70
+--- /dev/null
++++ b/test/helpers.js
+@@ -0,0 +1,33 @@
++import { createApp } from "../api/server.js";
++
++// Cada prueba levanta su propia instancia: estado aislado y volatil (RF-02).
++export async function conServidor(fn) {
++  const server = createApp({ revision: "test-rev", environment: "test" });
++  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
++  const { port } = server.address();
++  const base = `http://127.0.0.1:${port}`;
++  try {
++    await fn(base);
++  } finally {
++    await new Promise((resolve) => server.close(resolve));
++  }
++}
++
++export async function crear(base, cuerpo) {
++  const res = await fetch(`${base}/productos`, {
++    method: "POST",
++    headers: { "Content-Type": "application/json" },
++    body: typeof cuerpo === "string" ? cuerpo : JSON.stringify(cuerpo),
++  });
++  return { status: res.status, body: await res.json() };
++}
++
++export async function listar(base) {
++  const res = await fetch(`${base}/productos`);
++  return { status: res.status, body: await res.json() };
++}
++
++export async function stockBajo(base, query = "") {
++  const res = await fetch(`${base}/productos/stock-bajo${query}`);
++  return { status: res.status, body: await res.json() };
++}
+diff --git a/test/inventario.test.js b/test/inventario.test.js
+new file mode 100644
+index 0000000..0f646a7
+--- /dev/null
++++ b/test/inventario.test.js
+@@ -0,0 +1,216 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { conServidor, crear, listar, stockBajo } from "./helpers.js";
++
++const MAX = 2147483647;
++
++// ---------------------------------------------------------------------------
++// RF-01 · POST /productos — casos validos y fronteras
++// ---------------------------------------------------------------------------
++const validos = [
++  ["caso normal Router/2", { nombre: "Router", stock: 2 }, "Router", 2],
++  ["recorta espacios externos", { nombre: "  Switch 24p  ", stock: 7 }, "Switch 24p", 7],
++  ["conserva espacios internos", { nombre: "Laptop  Dell", stock: 1 }, "Laptop  Dell", 1],
++  ["frontera stock 0", { nombre: "Mouse", stock: 0 }, "Mouse", 0],
++  ["frontera stock maximo", { nombre: "Cable", stock: MAX }, "Cable", MAX],
++  ["frontera nombre de 1 punto de codigo", { nombre: "A", stock: 1 }, "A", 1],
++  ["frontera nombre de 100 caracteres", { nombre: "x".repeat(100), stock: 1 }, "x".repeat(100), 1],
++  ["100 puntos de codigo emoji (200 unidades UTF-16)", { nombre: "😀".repeat(100), stock: 1 }, "😀".repeat(100), 1],
++  ["100 puntos tras recortar espacios", { nombre: `  ${"y".repeat(100)}  `, stock: 1 }, "y".repeat(100), 1],
++  ["acepta acentos y enie", { nombre: "Cámara Ñandú", stock: 4 }, "Cámara Ñandú", 4],
++  ["ignora campos fuera de alcance (precio)", { nombre: "Proyector", stock: 2, precio: 99 }, "Proyector", 2],
++];
++
++for (const [nombreCaso, cuerpo, nombreEsperado, stockEsperado] of validos) {
++  test(`RF-01 valido: ${nombreCaso} -> 201`, async () => {
++    await conServidor(async (base) => {
++      const r = await crear(base, cuerpo);
++      assert.equal(r.status, 201);
++      assert.deepEqual(Object.keys(r.body).sort(), ["id", "nombre", "stock"]);
++      assert.equal(r.body.nombre, nombreEsperado);
++      assert.equal(r.body.stock, stockEsperado);
++      assert.equal(Number.isInteger(r.body.id), true);
++    });
++  });
++}
++
++test("RF-01: ids consecutivos por instancia", async () => {
++  await conServidor(async (base) => {
++    const a = await crear(base, { nombre: "A", stock: 1 });
++    const b = await crear(base, { nombre: "B", stock: 1 });
++    assert.equal(b.body.id, a.body.id + 1);
++  });
++});
++
++// ---------------------------------------------------------------------------
++// RF-01 · rechazos: 400 con error documentado y SIN agregar productos
++// ---------------------------------------------------------------------------
++const invalidos = [
++  ["nombre vacio", { nombre: "", stock: 1 }],
++  ["nombre solo espacios", { nombre: "    ", stock: 1 }],
++  ["nombre ausente", { stock: 1 }],
++  ["nombre null", { nombre: null, stock: 1 }],
++  ["nombre numerico", { nombre: 123, stock: 1 }],
++  ["nombre arreglo", { nombre: ["Router"], stock: 1 }],
++  ["nombre 101 caracteres", { nombre: "x".repeat(101), stock: 1 }],
++  ["nombre 101 emoji", { nombre: "😀".repeat(101), stock: 1 }],
++  ["stock cadena numerica '2'", { nombre: "Router", stock: "2" }],
++  ["stock negativo -1", { nombre: "Router", stock: -1 }],
++  ["stock decimal 1.5", { nombre: "Router", stock: 1.5 }],
++  ["stock maximo+1", { nombre: "Router", stock: MAX + 1 }],
++  ["stock booleano", { nombre: "Router", stock: true }],
++  ["stock null", { nombre: "Router", stock: null }],
++  ["stock ausente", { nombre: "Router" }],
++  ["stock texto", { nombre: "Router", stock: "abc" }],
++  ["stock arreglo", { nombre: "Router", stock: [2] }],
++  ["stock objeto", { nombre: "Router", stock: { v: 2 } }],
++  ["stock 1e10", '{"nombre":"Router","stock":1e10}'],
++  ["JSON mal formado", '{"nombre":"Router",'],
++  ["cuerpo vacio", ""],
++  ["cuerpo arreglo", "[]"],
++  ["cuerpo null", "null"],
++  ["cuerpo cadena", '"Router"'],
++];
++
++for (const [nombreCaso, cuerpo] of invalidos) {
++  test(`RF-01 rechazo: ${nombreCaso} -> 400 sin mutar estado`, async () => {
++    await conServidor(async (base) => {
++      await crear(base, { nombre: "Previo", stock: 9 });
++      const antes = await listar(base);
++      const r = await crear(base, cuerpo);
++      assert.equal(r.status, 400);
++      assert.equal(typeof r.body.error, "string");
++      assert.ok(r.body.error.length > 0);
++      const despues = await listar(base);
++      assert.deepEqual(despues.body, antes.body);
++    });
++  });
++}
++
++// ---------------------------------------------------------------------------
++// RF-02 · GET /productos
++// ---------------------------------------------------------------------------
++test("RF-02: inventario vacio devuelve 200 y []", async () => {
++  await conServidor(async (base) => {
++    const r = await listar(base);
++    assert.equal(r.status, 200);
++    assert.deepEqual(r.body, []);
++  });
++});
++
++test("RF-02: tras alta valida contiene el producto", async () => {
++  await conServidor(async (base) => {
++    const c = await crear(base, { nombre: "Router", stock: 2 });
++    const r = await listar(base);
++    assert.deepEqual(r.body, [c.body]);
++  });
++});
++
++test("RF-02: conserva orden de registro", async () => {
++  await conServidor(async (base) => {
++    await crear(base, { nombre: "Uno", stock: 1 });
++    await crear(base, { nombre: "Dos", stock: 2 });
++    const r = await listar(base);
++    assert.deepEqual(r.body.map((p) => p.nombre), ["Uno", "Dos"]);
++  });
++});
++
++test("RF-02: tras rechazo conserva exactamente el estado anterior", async () => {
++  await conServidor(async (base) => {
++    await crear(base, { nombre: "Router", stock: 2 });
++    const antes = await listar(base);
++    await crear(base, { nombre: "Router", stock: -5 });
++    const despues = await listar(base);
++    assert.deepEqual(despues.body, antes.body);
++  });
++});
++
++test("RF-02: cada instancia empieza con estado aislado", async () => {
++  await conServidor(async (base) => {
++    await crear(base, { nombre: "Solo en A", stock: 1 });
++  });
++  await conServidor(async (base) => {
++    const r = await listar(base);
++    assert.deepEqual(r.body, []);
++  });
++});
++
++// ---------------------------------------------------------------------------
++// RF-03 · GET /productos/stock-bajo
++// ---------------------------------------------------------------------------
++async function sembrar(base) {
++  for (const [nombre, stock] of [["Cero", 0], ["Router", 2], ["Tres", 3], ["Cinco", 5], ["Seis", 6], ["Max", MAX]]) {
++    await crear(base, { nombre, stock });
++  }
++}
++
++const filtros = [
++  ["sin parametro usa umbral 5", "", ["Cero", "Router", "Tres", "Cinco"]],
++  ["umbral=3 incluye Router (stock<=umbral)", "?umbral=3", ["Cero", "Router", "Tres"]],
++  ["umbral=1 excluye Router", "?umbral=1", ["Cero"]],
++  ["umbral=2 incluye igualdad", "?umbral=2", ["Cero", "Router"]],
++  ["umbral=0 solo stock cero", "?umbral=0", ["Cero"]],
++  ["umbral maximo incluye todo", `?umbral=${MAX}`, ["Cero", "Router", "Tres", "Cinco", "Seis", "Max"]],
++];
++
++for (const [nombreCaso, query, esperados] of filtros) {
++  test(`RF-03: ${nombreCaso}`, async () => {
++    await conServidor(async (base) => {
++      await sembrar(base);
++      const r = await stockBajo(base, query);
++      assert.equal(r.status, 200);
++      assert.deepEqual(r.body.map((p) => p.nombre), esperados);
++    });
++  });
++}
++
++test("RF-03: inventario vacio devuelve 200 y []", async () => {
++  await conServidor(async (base) => {
++    const r = await stockBajo(base, "?umbral=3");
++    assert.equal(r.status, 200);
++    assert.deepEqual(r.body, []);
++  });
++});
++
++const umbralesInvalidos = [
++  ["vacio", "?umbral="],
++  ["negativo", "?umbral=-1"],
++  ["decimal", "?umbral=1.5"],
++  ["texto", "?umbral=abc"],
++  ["cero a la izquierda", "?umbral=03"],
++  ["signo +", "?umbral=%2B3"],
++  ["espacio", "?umbral=%203"],
++  ["sufijo de texto", "?umbral=3a"],
++  ["hexadecimal", "?umbral=0x10"],
++  ["notacion cientifica", "?umbral=1e3"],
++  ["maximo+1", `?umbral=${MAX + 1}`],
++  ["repetido", "?umbral=3&umbral=3"],
++];
++
++for (const [nombreCaso, query] of umbralesInvalidos) {
++  test(`RF-03 rechazo umbral ${nombreCaso} -> 400`, async () => {
++    await conServidor(async (base) => {
++      const r = await stockBajo(base, query);
++      assert.equal(r.status, 400);
++      assert.equal(typeof r.body.error, "string");
++    });
++  });
++}
++
++test("RF-03: un umbral invalido no modifica el inventario", async () => {
++  await conServidor(async (base) => {
++    await sembrar(base);
++    const antes = await listar(base);
++    await stockBajo(base, "?umbral=-1");
++    const despues = await listar(base);
++    assert.deepEqual(despues.body, antes.body);
++  });
++});
++
++test("Ruta inexistente devuelve 404 JSON", async () => {
++  await conServidor(async (base) => {
++    const res = await fetch(`${base}/no-existe`);
++    assert.equal(res.status, 404);
++    assert.equal((await res.json()).error, "Not Found");
++  });
++});
+diff --git a/test/ui.test.js b/test/ui.test.js
+new file mode 100644
+index 0000000..4b4f079
+--- /dev/null
++++ b/test/ui.test.js
+@@ -0,0 +1,39 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { conServidor, crear, stockBajo } from "./helpers.js";
++
++async function obtenerInterfaz(base) {
++  const res = await fetch(`${base}/`);
++  return { status: res.status, tipo: res.headers.get("content-type") || "", html: await res.text() };
++}
++
++test("UI: GET / sirve la interfaz con umbral inicial 3, 'Solo stock bajo' y 'Consultar'", async () => {
++  await conServidor(async (base) => {
++    const ui = await obtenerInterfaz(base);
++    assert.equal(ui.status, 200);
++    assert.match(ui.tipo, /text\/html/);
++    assert.match(ui.html, /id="umbral"[^>]*value="3"/);
++    assert.match(ui.html, /id="solo-stock-bajo"/);
++    assert.match(ui.html, /Solo stock bajo/);
++    assert.match(ui.html, /id="btn-consultar"/);
++    assert.match(ui.html, /\/productos\/stock-bajo\?umbral=/);
++  });
++});
++
++test("UI + API: Router/stock 2 incluido con el umbral inicial de la interfaz (3) y excluido con 1", async () => {
++  await conServidor(async (base) => {
++    const ui = await obtenerInterfaz(base);
++    assert.equal(ui.status, 200);
++    const umbralInicial = ui.html.match(/id="umbral"[^>]*value="(\d+)"/)[1];
++    assert.equal(umbralInicial, "3");
++
++    const c = await crear(base, { nombre: "Router", stock: 2 });
++    assert.equal(c.status, 201);
++
++    const con3 = await stockBajo(base, `?umbral=${umbralInicial}`);
++    assert.equal(con3.body.some((p) => p.nombre === "Router"), true);
++
++    const con1 = await stockBajo(base, "?umbral=1");
++    assert.equal(con1.body.some((p) => p.nombre === "Router"), false);
++  });
++});

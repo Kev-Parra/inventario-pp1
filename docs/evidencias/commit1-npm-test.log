@@ -1,0 +1,1304 @@
+
+> inventario-pp1@0.1.0 test
+> node --test test/*.test.js
+
+✔ GET /health devuelve estado ok y revision exacta (68.747026ms)
+✖ RF-01 valido: caso normal Router/2 -> 201 (36.201887ms)
+✖ RF-01 valido: recorta espacios externos -> 201 (22.931735ms)
+✖ RF-01 valido: conserva espacios internos -> 201 (7.891247ms)
+✖ RF-01 valido: frontera stock 0 -> 201 (5.077292ms)
+✖ RF-01 valido: frontera stock maximo -> 201 (8.717278ms)
+✖ RF-01 valido: frontera nombre de 1 punto de codigo -> 201 (10.458725ms)
+✖ RF-01 valido: frontera nombre de 100 caracteres -> 201 (10.239212ms)
+✖ RF-01 valido: 100 puntos de codigo emoji (200 unidades UTF-16) -> 201 (4.535167ms)
+✖ RF-01 valido: 100 puntos tras recortar espacios -> 201 (7.473642ms)
+✖ RF-01 valido: acepta acentos y enie -> 201 (6.380807ms)
+✖ RF-01 valido: ignora campos fuera de alcance (precio) -> 201 (3.87843ms)
+✖ RF-01: ids consecutivos por instancia (7.841883ms)
+✖ RF-01 rechazo: nombre vacio -> 400 sin mutar estado (7.976275ms)
+✖ RF-01 rechazo: nombre solo espacios -> 400 sin mutar estado (6.697178ms)
+✖ RF-01 rechazo: nombre ausente -> 400 sin mutar estado (6.879482ms)
+✖ RF-01 rechazo: nombre null -> 400 sin mutar estado (8.810785ms)
+✖ RF-01 rechazo: nombre numerico -> 400 sin mutar estado (5.288932ms)
+✖ RF-01 rechazo: nombre arreglo -> 400 sin mutar estado (6.813381ms)
+✖ RF-01 rechazo: nombre 101 caracteres -> 400 sin mutar estado (7.039271ms)
+✖ RF-01 rechazo: nombre 101 emoji -> 400 sin mutar estado (6.387436ms)
+✖ RF-01 rechazo: stock cadena numerica '2' -> 400 sin mutar estado (6.622296ms)
+✖ RF-01 rechazo: stock negativo -1 -> 400 sin mutar estado (9.264047ms)
+✖ RF-01 rechazo: stock decimal 1.5 -> 400 sin mutar estado (7.112908ms)
+✖ RF-01 rechazo: stock maximo+1 -> 400 sin mutar estado (4.672638ms)
+✖ RF-01 rechazo: stock booleano -> 400 sin mutar estado (6.379897ms)
+✖ RF-01 rechazo: stock null -> 400 sin mutar estado (4.744172ms)
+✖ RF-01 rechazo: stock ausente -> 400 sin mutar estado (5.558167ms)
+✖ RF-01 rechazo: stock texto -> 400 sin mutar estado (5.994601ms)
+✖ RF-01 rechazo: stock arreglo -> 400 sin mutar estado (21.140061ms)
+✖ RF-01 rechazo: stock objeto -> 400 sin mutar estado (11.220527ms)
+✖ RF-01 rechazo: stock 1e10 -> 400 sin mutar estado (7.851279ms)
+✖ RF-01 rechazo: JSON mal formado -> 400 sin mutar estado (10.760935ms)
+✖ RF-01 rechazo: cuerpo vacio -> 400 sin mutar estado (9.601285ms)
+✖ RF-01 rechazo: cuerpo arreglo -> 400 sin mutar estado (6.419334ms)
+✖ RF-01 rechazo: cuerpo null -> 400 sin mutar estado (18.396879ms)
+✖ RF-01 rechazo: cuerpo cadena -> 400 sin mutar estado (6.260102ms)
+✖ RF-02: inventario vacio devuelve 200 y [] (4.452873ms)
+✖ RF-02: tras alta valida contiene el producto (5.475119ms)
+✖ RF-02: conserva orden de registro (10.209466ms)
+✔ RF-02: tras rechazo conserva exactamente el estado anterior (4.690498ms)
+✖ RF-02: cada instancia empieza con estado aislado (4.571871ms)
+✖ RF-03: sin parametro usa umbral 5 (8.830755ms)
+✖ RF-03: umbral=3 incluye Router (stock<=umbral) (7.384855ms)
+✖ RF-03: umbral=1 excluye Router (9.64994ms)
+✖ RF-03: umbral=2 incluye igualdad (8.629254ms)
+✖ RF-03: umbral=0 solo stock cero (8.829806ms)
+✖ RF-03: umbral maximo incluye todo (14.082465ms)
+✖ RF-03: inventario vacio devuelve 200 y [] (2.0647ms)
+✖ RF-03 rechazo umbral vacio -> 400 (2.51632ms)
+✖ RF-03 rechazo umbral negativo -> 400 (2.188436ms)
+✖ RF-03 rechazo umbral decimal -> 400 (2.836822ms)
+✖ RF-03 rechazo umbral texto -> 400 (2.311375ms)
+✖ RF-03 rechazo umbral cero a la izquierda -> 400 (2.326784ms)
+✖ RF-03 rechazo umbral signo + -> 400 (1.677535ms)
+✖ RF-03 rechazo umbral espacio -> 400 (1.926079ms)
+✖ RF-03 rechazo umbral sufijo de texto -> 400 (2.325811ms)
+✖ RF-03 rechazo umbral hexadecimal -> 400 (1.90309ms)
+✖ RF-03 rechazo umbral notacion cientifica -> 400 (2.580556ms)
+✖ RF-03 rechazo umbral maximo+1 -> 400 (2.174857ms)
+✖ RF-03 rechazo umbral repetido -> 400 (3.3322ms)
+✔ RF-03: un umbral invalido no modifica el inventario (9.460688ms)
+✔ Ruta inexistente devuelve 404 JSON (2.731037ms)
+✖ UI: GET / sirve la interfaz con umbral inicial 3, 'Solo stock bajo' y 'Consultar' (34.780097ms)
+✖ UI + API: Router/stock 2 incluido con el umbral inicial de la interfaz (3) y excluido con 1 (17.207449ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 4
+ℹ fail 61
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 860.128722
+
+✖ failing tests:
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: caso normal Router/2 -> 201 (36.201887ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: recorta espacios externos -> 201 (22.931735ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: conserva espacios internos -> 201 (7.891247ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: frontera stock 0 -> 201 (5.077292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: frontera stock maximo -> 201 (8.717278ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: frontera nombre de 1 punto de codigo -> 201 (10.458725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: frontera nombre de 100 caracteres -> 201 (10.239212ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: 100 puntos de codigo emoji (200 unidades UTF-16) -> 201 (4.535167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: 100 puntos tras recortar espacios -> 201 (7.473642ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: acepta acentos y enie -> 201 (6.380807ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:25:3
+✖ RF-01 valido: ignora campos fuera de alcance (precio) -> 201 (3.87843ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 201
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:28:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:26:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:37:1
+✖ RF-01: ids consecutivos por instancia (7.841883ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== NaN
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:41:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:38:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: NaN,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: nombre vacio -> 400 sin mutar estado (7.976275ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: nombre solo espacios -> 400 sin mutar estado (6.697178ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: nombre ausente -> 400 sin mutar estado (6.879482ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: nombre null -> 400 sin mutar estado (8.810785ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: nombre numerico -> 400 sin mutar estado (5.288932ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: nombre arreglo -> 400 sin mutar estado (6.813381ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: nombre 101 caracteres -> 400 sin mutar estado (7.039271ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: nombre 101 emoji -> 400 sin mutar estado (6.387436ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock cadena numerica '2' -> 400 sin mutar estado (6.622296ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock negativo -1 -> 400 sin mutar estado (9.264047ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock decimal 1.5 -> 400 sin mutar estado (7.112908ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock maximo+1 -> 400 sin mutar estado (4.672638ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock booleano -> 400 sin mutar estado (6.379897ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock null -> 400 sin mutar estado (4.744172ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock ausente -> 400 sin mutar estado (5.558167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock texto -> 400 sin mutar estado (5.994601ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock arreglo -> 400 sin mutar estado (21.140061ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock objeto -> 400 sin mutar estado (11.220527ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: stock 1e10 -> 400 sin mutar estado (7.851279ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: JSON mal formado -> 400 sin mutar estado (10.760935ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: cuerpo vacio -> 400 sin mutar estado (9.601285ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: cuerpo arreglo -> 400 sin mutar estado (6.419334ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: cuerpo null -> 400 sin mutar estado (18.396879ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:76:3
+✖ RF-01 rechazo: cuerpo cadena -> 400 sin mutar estado (6.260102ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:81:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:77:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:93:1
+✖ RF-02: inventario vacio devuelve 200 y [] (4.452873ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:96:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:94:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:101:1
+✖ RF-02: tras alta valida contiene el producto (5.475119ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {
+  +   error: 'Not Found',
+  +   path: '/productos'
+  + }
+  - [
+  -   {
+  -     error: 'Not Found',
+  -     path: '/productos'
+  -   }
+  - ]
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:105:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:102:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { error: 'Not Found', path: '/productos' },
+    expected: [ { error: 'Not Found', path: '/productos' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:109:1
+✖ RF-02: conserva orden de registro (10.209466ms)
+  TypeError [Error]: r.body.map is not a function
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:114:29
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:110:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/inventario.test.js:128:1
+✖ RF-02: cada instancia empieza con estado aislado (4.571871ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + {
+  +   error: 'Not Found',
+  +   path: '/productos'
+  + }
+  - []
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:134:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:132:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { error: 'Not Found', path: '/productos' },
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:157:3
+✖ RF-03: sin parametro usa umbral 5 (8.830755ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:161:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:158:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:157:3
+✖ RF-03: umbral=3 incluye Router (stock<=umbral) (7.384855ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:161:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:158:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:157:3
+✖ RF-03: umbral=1 excluye Router (9.64994ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:161:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:158:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:157:3
+✖ RF-03: umbral=2 incluye igualdad (8.629254ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:161:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:158:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:157:3
+✖ RF-03: umbral=0 solo stock cero (8.829806ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:161:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:158:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:157:3
+✖ RF-03: umbral maximo incluye todo (14.082465ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:161:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:158:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:167:1
+✖ RF-03: inventario vacio devuelve 200 y [] (2.0647ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:170:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:168:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral vacio -> 400 (2.51632ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral negativo -> 400 (2.188436ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral decimal -> 400 (2.836822ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral texto -> 400 (2.311375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral cero a la izquierda -> 400 (2.326784ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral signo + -> 400 (1.677535ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral espacio -> 400 (1.926079ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral sufijo de texto -> 400 (2.325811ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral hexadecimal -> 400 (1.90309ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral notacion cientifica -> 400 (2.580556ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral maximo+1 -> 400 (2.174857ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/inventario.test.js:191:3
+✖ RF-03 rechazo umbral repetido -> 400 (3.3322ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 400
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:194:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/inventario.test.js:192:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/ui.test.js:10:1
+✖ UI: GET / sirve la interfaz con umbral inicial 3, 'Solo stock bajo' y 'Consultar' (34.780097ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/ui.test.js:13:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/ui.test.js:11:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/ui.test.js:23:1
+✖ UI + API: Router/stock 2 incluido con el umbral inicial de la interfaz (3) y excluido con 1 (17.207449ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c1/test/ui.test.js:26:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c1/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c1/test/ui.test.js:24:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
