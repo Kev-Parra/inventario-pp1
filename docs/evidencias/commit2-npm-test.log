@@ -1,0 +1,119 @@
+
+> inventario-pp1@0.1.0 test
+> node --test test/*.test.js
+
+✔ GET /health devuelve estado ok y revision exacta (24.184985ms)
+✔ RF-01 valido: caso normal Router/2 -> 201 (40.15505ms)
+✔ RF-01 valido: recorta espacios externos -> 201 (9.774831ms)
+✔ RF-01 valido: conserva espacios internos -> 201 (3.90555ms)
+✔ RF-01 valido: frontera stock 0 -> 201 (3.538869ms)
+✔ RF-01 valido: frontera stock maximo -> 201 (3.923947ms)
+✔ RF-01 valido: frontera nombre de 1 punto de codigo -> 201 (3.948466ms)
+✔ RF-01 valido: frontera nombre de 100 caracteres -> 201 (7.104173ms)
+✔ RF-01 valido: 100 puntos de codigo emoji (200 unidades UTF-16) -> 201 (4.675044ms)
+✔ RF-01 valido: 100 puntos tras recortar espacios -> 201 (5.418463ms)
+✔ RF-01 valido: acepta acentos y enie -> 201 (5.341895ms)
+✔ RF-01 valido: ignora campos fuera de alcance (precio) -> 201 (3.114275ms)
+✔ RF-01: ids consecutivos por instancia (4.890651ms)
+✔ RF-01 rechazo: nombre vacio -> 400 sin mutar estado (6.455779ms)
+✔ RF-01 rechazo: nombre solo espacios -> 400 sin mutar estado (7.339022ms)
+✔ RF-01 rechazo: nombre ausente -> 400 sin mutar estado (11.698007ms)
+✔ RF-01 rechazo: nombre null -> 400 sin mutar estado (21.663715ms)
+✔ RF-01 rechazo: nombre numerico -> 400 sin mutar estado (11.243804ms)
+✔ RF-01 rechazo: nombre arreglo -> 400 sin mutar estado (4.79557ms)
+✔ RF-01 rechazo: nombre 101 caracteres -> 400 sin mutar estado (4.450759ms)
+✔ RF-01 rechazo: nombre 101 emoji -> 400 sin mutar estado (10.129713ms)
+✔ RF-01 rechazo: stock cadena numerica '2' -> 400 sin mutar estado (6.70856ms)
+✔ RF-01 rechazo: stock negativo -1 -> 400 sin mutar estado (10.506403ms)
+✔ RF-01 rechazo: stock decimal 1.5 -> 400 sin mutar estado (5.035282ms)
+✔ RF-01 rechazo: stock maximo+1 -> 400 sin mutar estado (6.139229ms)
+✔ RF-01 rechazo: stock booleano -> 400 sin mutar estado (5.966802ms)
+✔ RF-01 rechazo: stock null -> 400 sin mutar estado (4.677572ms)
+✔ RF-01 rechazo: stock ausente -> 400 sin mutar estado (6.104224ms)
+✔ RF-01 rechazo: stock texto -> 400 sin mutar estado (8.039473ms)
+✔ RF-01 rechazo: stock arreglo -> 400 sin mutar estado (5.21836ms)
+✔ RF-01 rechazo: stock objeto -> 400 sin mutar estado (5.495727ms)
+✔ RF-01 rechazo: stock 1e10 -> 400 sin mutar estado (4.753553ms)
+✔ RF-01 rechazo: JSON mal formado -> 400 sin mutar estado (6.769556ms)
+✔ RF-01 rechazo: cuerpo vacio -> 400 sin mutar estado (4.73435ms)
+✔ RF-01 rechazo: cuerpo arreglo -> 400 sin mutar estado (7.26748ms)
+✔ RF-01 rechazo: cuerpo null -> 400 sin mutar estado (3.998594ms)
+✔ RF-01 rechazo: cuerpo cadena -> 400 sin mutar estado (10.576819ms)
+✔ RF-02: inventario vacio devuelve 200 y [] (4.482429ms)
+✔ RF-02: tras alta valida contiene el producto (3.892775ms)
+✔ RF-02: conserva orden de registro (5.783399ms)
+✔ RF-02: tras rechazo conserva exactamente el estado anterior (7.597099ms)
+✔ RF-02: cada instancia empieza con estado aislado (5.492737ms)
+✔ RF-03: sin parametro usa umbral 5 (9.980913ms)
+✔ RF-03: umbral=3 incluye Router (stock<=umbral) (8.56617ms)
+✔ RF-03: umbral=1 excluye Router (10.231145ms)
+✔ RF-03: umbral=2 incluye igualdad (13.667576ms)
+✔ RF-03: umbral=0 solo stock cero (7.900135ms)
+✔ RF-03: umbral maximo incluye todo (6.60382ms)
+✔ RF-03: inventario vacio devuelve 200 y [] (2.765897ms)
+✔ RF-03 rechazo umbral vacio -> 400 (2.641393ms)
+✔ RF-03 rechazo umbral negativo -> 400 (2.362959ms)
+✔ RF-03 rechazo umbral decimal -> 400 (5.079219ms)
+✔ RF-03 rechazo umbral texto -> 400 (2.01591ms)
+✔ RF-03 rechazo umbral cero a la izquierda -> 400 (1.63528ms)
+✔ RF-03 rechazo umbral signo + -> 400 (1.629499ms)
+✔ RF-03 rechazo umbral espacio -> 400 (1.87512ms)
+✔ RF-03 rechazo umbral sufijo de texto -> 400 (2.113775ms)
+✔ RF-03 rechazo umbral hexadecimal -> 400 (2.160993ms)
+✔ RF-03 rechazo umbral notacion cientifica -> 400 (1.568326ms)
+✔ RF-03 rechazo umbral maximo+1 -> 400 (1.689923ms)
+✔ RF-03 rechazo umbral repetido -> 400 (2.463267ms)
+✔ RF-03: un umbral invalido no modifica el inventario (9.570032ms)
+✔ Ruta inexistente devuelve 404 JSON (2.206132ms)
+✖ UI: GET / sirve la interfaz con umbral inicial 3, 'Solo stock bajo' y 'Consultar' (42.100583ms)
+✖ UI + API: Router/stock 2 incluido con el umbral inicial de la interfaz (3) y excluido con 1 (12.340932ms)
+ℹ tests 65
+ℹ suites 0
+ℹ pass 63
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 728.530188
+
+✖ failing tests:
+
+test at test/ui.test.js:10:1
+✖ UI: GET / sirve la interfaz con umbral inicial 3, 'Solo stock bajo' y 'Consultar' (42.100583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c2/test/ui.test.js:13:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c2/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c2/test/ui.test.js:11:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/ui.test.js:23:1
+✖ UI + API: Router/stock 2 incluido con el umbral inicial de la interfaz (3) y excluido con 1 (12.340932ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at file:///tmp/tmp.KkRSUZMCWa/c2/test/ui.test.js:26:12
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async conServidor (file:///tmp/tmp.KkRSUZMCWa/c2/test/helpers.js:10:5)
+      at async TestContext.<anonymous> (file:///tmp/tmp.KkRSUZMCWa/c2/test/ui.test.js:24:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -54,8 +54,8 @@ Todo cambio funcional o técnico se registra antes de incorporarse en `docs/chg-
 
 | ID | Resumen | Estado |
 | :--- | :--- | :--- |
-| CHG-001 | Inventario: RF-01, RF-02, RF-03 e interfaz | Aprobado; v1 rechazada en revisión, reimplementado |
-| CHG-002 | Corrección de configuración: `node_modules` versionado, dependencias sin uso, historial de `main` sin PR, imagen y despliegue | Aprobado |
+| CHG-001 | Inventario: RF-01, RF-02, RF-03 e interfaz | Implementado (PR #4, #5); v1 rechazada en revisión |
+| CHG-002 | Corrección de configuración: `node_modules` versionado, dependencias sin uso, historial de `main` sin PR, imagen y despliegue | Implementado (PR #3) |
 
 ## 7. Flujo obligatorio y CI/CD
 

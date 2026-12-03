@@ -1,0 +1,138 @@
+commit 43c90e634976eb5d3f3162484bc930c0e5d3d515
+Author: Leslie Ariana Vera Chuquimarca <leslie.verachu@ug.edu.ec>
+Date:   Wed Dec 2 23:58:35 2026 -0500
+
+    feat(ui): interfaz de inventario con umbral inicial 3 y filtro Solo stock bajo (65 verdes) (CHG-001)
+---
+ ui/.gitkeep   |   0
+ ui/index.html | 119 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 119 insertions(+)
+
+diff --git a/ui/.gitkeep b/ui/.gitkeep
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/ui/index.html b/ui/index.html
+new file mode 100644
+index 0000000..9344209
+--- /dev/null
++++ b/ui/index.html
+@@ -0,0 +1,119 @@
++<!doctype html>
++<html lang="es">
++  <head>
++    <meta charset="utf-8" />
++    <meta name="viewport" content="width=device-width, initial-scale=1" />
++    <title>Inventario de Equipos Tecnológicos</title>
++    <style>
++      body { font-family: system-ui, Arial, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1f2933; }
++      h1 { font-size: 1.5rem; }
++      form, .filtro { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
++      input, button { padding: 0.45rem 0.65rem; font: inherit; }
++      button { cursor: pointer; }
++      #mensaje { margin: 0.75rem 0; min-height: 1.25rem; }
++      #mensaje.error { color: #b42318; }
++      table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
++      th, td { border: 1px solid #d0d5dd; padding: 0.5rem; text-align: left; }
++      th { background: #f2f4f7; }
++      .nota { font-size: 0.85rem; color: #667085; }
++    </style>
++  </head>
++  <body>
++    <h1>Inventario de Equipos Tecnológicos</h1>
++
++    <form id="form-producto">
++      <label for="nombre">Nombre:</label>
++      <input id="nombre" name="nombre" type="text" maxlength="200" required />
++      <label for="stock">Stock:</label>
++      <input id="stock" name="stock" type="number" min="0" max="2147483647" step="1" required />
++      <button type="submit">Registrar</button>
++    </form>
++
++    <div class="filtro">
++      <label for="umbral">Umbral:</label>
++      <input id="umbral" name="umbral" type="number" min="0" max="2147483647" step="1" value="3" />
++      <label><input id="solo-stock-bajo" type="checkbox" /> Solo stock bajo</label>
++      <button id="btn-consultar" type="button">Consultar</button>
++    </div>
++
++    <p id="mensaje" role="status"></p>
++
++    <table>
++      <thead>
++        <tr><th>ID</th><th>Nombre</th><th>Stock</th></tr>
++      </thead>
++      <tbody id="tabla-productos"></tbody>
++    </table>
++
++    <p class="nota">Datos de práctica en memoria: se pierden al reiniciar, desplegar o hacer rollback. La validación real la hace el servidor.</p>
++
++    <script>
++      const form = document.getElementById("form-producto");
++      const nombreInput = document.getElementById("nombre");
++      const stockInput = document.getElementById("stock");
++      const umbralInput = document.getElementById("umbral");
++      const soloStockBajoCheck = document.getElementById("solo-stock-bajo");
++      const btnConsultar = document.getElementById("btn-consultar");
++      const mensajeEl = document.getElementById("mensaje");
++      const tbodyEl = document.getElementById("tabla-productos");
++
++      function mostrarMensaje(texto, esError = false) {
++        mensajeEl.textContent = texto;
++        mensajeEl.className = esError ? "error" : "";
++      }
++
++      function renderProductos(items) {
++        tbodyEl.replaceChildren();
++        for (const item of items) {
++          const tr = document.createElement("tr");
++          for (const valor of [item.id, item.nombre, item.stock]) {
++            const td = document.createElement("td");
++            td.textContent = String(valor); // textContent: el nombre nunca se interpreta como HTML
++            tr.appendChild(td);
++          }
++          tbodyEl.appendChild(tr);
++        }
++      }
++
++      async function consultarProductos() {
++        const soloBajo = soloStockBajoCheck.checked;
++        const umbralRaw = umbralInput.value.trim();
++        const url = soloBajo
++          ? `/productos/stock-bajo?umbral=${encodeURIComponent(umbralRaw)}`
++          : "/productos";
++        const res = await fetch(url);
++        const data = await res.json();
++        if (!res.ok) {
++          mostrarMensaje(data.error || "Error al consultar", true);
++          return;
++        }
++        mostrarMensaje(soloBajo
++          ? `Stock bajo (umbral ${umbralRaw}): ${data.length} equipo(s)`
++          : `Listado: ${data.length} equipo(s)`);
++        renderProductos(data);
++      }
++
++      form.addEventListener("submit", async (event) => {
++        event.preventDefault();
++        const res = await fetch("/productos", {
++          method: "POST",
++          headers: { "Content-Type": "application/json" },
++          // El stock se envía como número; el servidor decide si es válido.
++          body: JSON.stringify({ nombre: nombreInput.value, stock: Number(stockInput.value) }),
++        });
++        const data = await res.json();
++        if (!res.ok) {
++          mostrarMensaje(data.error || "Error al registrar", true);
++          return;
++        }
++        nombreInput.value = "";
++        stockInput.value = "";
++        await consultarProductos();
++        mostrarMensaje(`Registrado: ${data.nombre} (stock ${data.stock})`);
++      });
++
++      btnConsultar.addEventListener("click", consultarProductos);
++      consultarProductos();
++    </script>
++  </body>
++</html>

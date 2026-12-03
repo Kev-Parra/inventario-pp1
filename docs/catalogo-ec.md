@@ -29,11 +29,14 @@ Rutas relativas a la raíz del repositorio. Responsable = quien mantiene el EC; 
 | EC-23 | `scripts/generar-manifiesto.sh` | Evidencia | Manifiesto LB-PP1 con hashes de EC y recibos | Leslie Vera |
 | EC-24 | `.env.example` | Configuración | Variables `PORT`, `HOST`, `APP_ENV`, `APP_REVISION` sin valores sensibles | Leslie Vera |
 | EC-25 | `.gitignore` | Configuración | Excluye `node_modules`, caches, `.env` y artefactos generados | Leslie Vera |
+| EC-26 | `README.md` | Manual | Instalar, probar, iniciar y desplegar desde carpeta limpia; límites | Leslie Vera |
+| EC-27 | `docs/evidencias/` | Evidencia | Diffs y logs de los 3 commits (`commitN-*`), `recibos/` (7 recibos JSON) y `capturas/` | Leslie Vera |
+| EC-28 | `docs/manifiesto-lb-pp1.md` | Línea base | Manifiesto generado del candidato aprobado | Leslie Vera |
+| EC-29 | `docs/acta-revision-lb-pp1.md` | Línea base | Acta de revisión y aprobación LB-PP1 | Kevin Parra |
 | EC-30 | `.gitattributes` | Configuración | Finales de línea LF para scripts y workflows | Leslie Vera |
 | EC-31 | `.github/pull_request_template.md` | Control de cambios | Plantilla de PR: CHG, pruebas y regla de revisión | Leslie Vera |
-| EC-26 | `README.md` | Manual | Instalar, probar, iniciar y desplegar desde carpeta limpia; límites | Leslie Vera |
-| EC-27 | `docs/evidencias/` | Evidencia | Diffs, logs, capturas y recibos de despliegue (se crea en el cierre) | Leslie Vera |
-| EC-28 | `docs/manifiesto-lb-pp1.md` | Línea base | Manifiesto generado del candidato aprobado (se crea en el cierre) | Leslie Vera |
-| EC-29 | `docs/acta-revision-lb-pp1.md` | Línea base | Acta de revisión y aprobación LB-PP1 (se crea en el cierre) | Kevin Parra |
+| EC-32 | `docs/ficha-promocion.md` | Línea base | run_id, SHA, artefacto, `image_id` y `runtime_image_id` en staging/producción; rollback y restauración | Leslie Vera |
+| EC-33 | `docs/declaracion-aporte-leslie.md` | Evidencia | Declaración individual de aporte | Leslie Vera |
+| EC-34 | `docs/declaracion-aporte-kevin.md` | Evidencia | Declaración individual de aporte de Kevin Parra | Kevin Parra |
 
 **No son EC (excluidos):** `node_modules/`, `.env`, caches de npm, `image.tar` e `image-id.txt` locales, `recibos/` locales. Los artefactos de imagen viven en GitHub Actions y se identifican por `run_id`.
