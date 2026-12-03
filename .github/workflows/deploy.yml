@@ -1,0 +1,65 @@
+name: Despliegue laboratorio
+
+# Se ejecuta a mano (Actions > Despliegue laboratorio > Run workflow).
+# No reconstruye: descarga el artefacto "inventario-image" de un run anterior de CI
+# y lo carga en la VM del laboratorio mediante el runner self-hosted.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run_id del workflow CI cuyo artefacto se despliega"
+        required: true
+        type: string
+      entorno:
+        description: "Entorno destino"
+        required: true
+        type: choice
+        options: [staging, produccion]
+      tipo:
+        description: "promocion | rollback | restauracion"
+        required: true
+        type: choice
+        options: [promocion, rollback, restauracion]
+      aceptacion:
+        description: "Ejecutar aceptacion funcional (Router 2 / umbral 3 / umbral 1)"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: despliegue-${{ inputs.entorno }}
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: [self-hosted, linux, inventario-lab]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar artefacto del run indicado
+        uses: actions/download-artifact@v4
+        with:
+          name: inventario-image
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artefacto
+
+      - name: Desplegar y verificar
+        env:
+          ENTORNO: ${{ inputs.entorno }}
+          TIPO: ${{ inputs.tipo }}
+          ACEPTACION: ${{ inputs.aceptacion }}
+          RUN_ID_ORIGEN: ${{ inputs.run_id }}
+        run: bash scripts/desplegar.sh artefacto
+
+      - name: Guardar recibo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recibo-${{ inputs.entorno }}-${{ inputs.tipo }}-${{ inputs.run_id }}-${{ github.run_attempt }}
+          path: recibos/
+          if-no-files-found: warn

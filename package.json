@@ -1,23 +1,14 @@
-﻿{
+{
   "name": "inventario-pp1",
-  "version": "1.0.0",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Inventario de equipos tecnologicos - LB-PP1 (GCS)",
   "type": "module",
-  "main": "api/server.js",
-  "directories": {
-    "doc": "docs",
-    "test": "tests"
+  "engines": {
+    "node": ">=22"
   },
   "scripts": {
     "start": "node api/server.js",
-    "test": "node --test tests/*.test.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "express": "^5.3.0"
-  },
-  "devDependencies": {
-    "supertest": "^7.3.2"
+    "test": "node --test test/*.test.js"
   }
 }

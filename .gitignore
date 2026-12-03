@@ -1,18 +1,26 @@
+# Dependencias y caches
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-coverage/
-.nyc_output/
-dist/
-build/
+.npm/
 .cache/
-.tmp/
+coverage/
+
+# Logs y temporales
+npm-debug.log*
 *.tmp
-*.log
+.tmp/
+
+# Secretos: solo se versiona .env.example
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# Artefactos de despliegue generados localmente
+image.tar
+image.tar.sha256
+image-id.txt
+artifact-manifest.json
+recibos/
+
+# Sistema operativo
 .DS_Store
 Thumbs.db

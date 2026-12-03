@@ -1,31 +1,58 @@
-﻿name: CI Pipeline
+name: CI
 
 on:
   push:
-    branches:
-      - main
-      - develop
-      - 'feature/**'
+    branches: [main, develop, "feature/**", "chore/**", "docs/**"]
   pull_request:
-    branches:
-      - main
-      - develop
+    branches: [main, develop]
+
+permissions:
+  contents: read
 
 jobs:
   test:
+    name: Pruebas (npm ci + npm test)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: npm
 
-      - name: Install dependencies cleanly
+      - name: Instalar exactamente desde package-lock.json
         run: npm ci
 
-      - name: Run automated test suite
+      - name: Ejecutar suite automatizada
         run: npm test
+
+  imagen:
+    name: Imagen Docker (artefacto)
+    needs: test
+    # Solo en push a develop o main: el artefacto queda ligado a ese commit y a ese run.
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir imagen con la revision exacta
+        run: |
+          docker build \
+            --build-arg APP_REVISION="${GITHUB_SHA}" \
+            -t "inventario-pp1:${GITHUB_SHA}" .
+
+      - name: Exportar imagen, digest canonico y manifiesto del artefacto
+        run: bash scripts/empaquetar-imagen.sh "inventario-pp1:${GITHUB_SHA}"
+
+      - name: Publicar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: inventario-image
+          path: |
+            image.tar
+            image.tar.sha256
+            image-id.txt
+            artifact-manifest.json
+          retention-days: 30
+          if-no-files-found: error

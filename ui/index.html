@@ -1,115 +1,119 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Inventario de Equipos Tecnologicos</title>
-  <style>
-    body { font-family: Arial, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
-    form, .filtro { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
-    input, button { padding: 0.45rem 0.65rem; }
-    #mensaje { margin: 0.75rem 0; min-height: 1.25rem; }
-    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
-    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
-  </style>
-</head>
-<body>
-  <h1>Inventario de Equipos Tecnologicos</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inventario de Equipos Tecnológicos</title>
+    <style>
+      body { font-family: system-ui, Arial, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1f2933; }
+      h1 { font-size: 1.5rem; }
+      form, .filtro { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+      input, button { padding: 0.45rem 0.65rem; font: inherit; }
+      button { cursor: pointer; }
+      #mensaje { margin: 0.75rem 0; min-height: 1.25rem; }
+      #mensaje.error { color: #b42318; }
+      table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+      th, td { border: 1px solid #d0d5dd; padding: 0.5rem; text-align: left; }
+      th { background: #f2f4f7; }
+      .nota { font-size: 0.85rem; color: #667085; }
+    </style>
+  </head>
+  <body>
+    <h1>Inventario de Equipos Tecnológicos</h1>
 
-  <form id="form-producto">
-    <label for="nombre">Nombre:</label>
-    <input id="nombre" name="nombre" type="text" required />
+    <form id="form-producto">
+      <label for="nombre">Nombre:</label>
+      <input id="nombre" name="nombre" type="text" maxlength="200" required />
+      <label for="stock">Stock:</label>
+      <input id="stock" name="stock" type="number" min="0" max="2147483647" step="1" required />
+      <button type="submit">Registrar</button>
+    </form>
 
-    <label for="stock">Stock:</label>
-    <input id="stock" name="stock" type="number" min="0" max="2147483647" step="1" required />
+    <div class="filtro">
+      <label for="umbral">Umbral:</label>
+      <input id="umbral" name="umbral" type="number" min="0" max="2147483647" step="1" value="3" />
+      <label><input id="solo-stock-bajo" type="checkbox" /> Solo stock bajo</label>
+      <button id="btn-consultar" type="button">Consultar</button>
+    </div>
 
-    <button type="submit">Registrar</button>
-  </form>
+    <p id="mensaje" role="status"></p>
 
-  <div class="filtro">
-    <label for="umbral">Umbral:</label>
-    <input id="umbral" name="umbral" type="number" min="0" max="2147483647" step="1" value="3" />
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Nombre</th><th>Stock</th></tr>
+      </thead>
+      <tbody id="tabla-productos"></tbody>
+    </table>
 
-    <label>
-      <input id="solo-stock-bajo" type="checkbox" />
-      Solo stock bajo
-    </label>
+    <p class="nota">Datos de práctica en memoria: se pierden al reiniciar, desplegar o hacer rollback. La validación real la hace el servidor.</p>
 
-    <button id="btn-consultar" type="button">Consultar</button>
-  </div>
+    <script>
+      const form = document.getElementById("form-producto");
+      const nombreInput = document.getElementById("nombre");
+      const stockInput = document.getElementById("stock");
+      const umbralInput = document.getElementById("umbral");
+      const soloStockBajoCheck = document.getElementById("solo-stock-bajo");
+      const btnConsultar = document.getElementById("btn-consultar");
+      const mensajeEl = document.getElementById("mensaje");
+      const tbodyEl = document.getElementById("tabla-productos");
 
-  <p id="mensaje" role="status"></p>
-
-  <table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Nombre</th>
-        <th>Stock</th>
-      </tr>
-    </thead>
-    <tbody id="tabla-productos"></tbody>
-  </table>
-
-  <script>
-    const form = document.getElementById('form-producto');
-    const nombreInput = document.getElementById('nombre');
-    const stockInput = document.getElementById('stock');
-    const umbralInput = document.getElementById('umbral');
-    const soloStockBajoCheck = document.getElementById('solo-stock-bajo');
-    const btnConsultar = document.getElementById('btn-consultar');
-    const mensajeEl = document.getElementById('mensaje');
-    const tbodyEl = document.getElementById('tabla-productos');
-
-    function renderProductos(items) {
-      tbodyEl.innerHTML = '';
-      for (const item of items) {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `<td>${item.id}</td><td>${item.nombre}</td><td>${item.stock}</td>`;
-        tbodyEl.appendChild(tr);
+      function mostrarMensaje(texto, esError = false) {
+        mensajeEl.textContent = texto;
+        mensajeEl.className = esError ? "error" : "";
       }
-    }
 
-    async function consultarProductos() {
-      const soloBajo = soloStockBajoCheck.checked;
-      const umbralRaw = umbralInput.value.trim();
-      const url = soloBajo
-        ? `/productos/stock-bajo?umbral=${encodeURIComponent(umbralRaw)}`
-        : '/productos';
-
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!res.ok) {
-        mensajeEl.textContent = data.error || 'Error al consultar';
-        return;
+      function renderProductos(items) {
+        tbodyEl.replaceChildren();
+        for (const item of items) {
+          const tr = document.createElement("tr");
+          for (const valor of [item.id, item.nombre, item.stock]) {
+            const td = document.createElement("td");
+            td.textContent = String(valor); // textContent: el nombre nunca se interpreta como HTML
+            tr.appendChild(td);
+          }
+          tbodyEl.appendChild(tr);
+        }
       }
-      renderProductos(data);
-    }
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const stockNum = Number(stockInput.value);
-      const res = await fetch('/productos', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nombre: nombreInput.value,
-          stock: stockNum
-        })
+      async function consultarProductos() {
+        const soloBajo = soloStockBajoCheck.checked;
+        const umbralRaw = umbralInput.value.trim();
+        const url = soloBajo
+          ? `/productos/stock-bajo?umbral=${encodeURIComponent(umbralRaw)}`
+          : "/productos";
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!res.ok) {
+          mostrarMensaje(data.error || "Error al consultar", true);
+          return;
+        }
+        mostrarMensaje(soloBajo
+          ? `Stock bajo (umbral ${umbralRaw}): ${data.length} equipo(s)`
+          : `Listado: ${data.length} equipo(s)`);
+        renderProductos(data);
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const res = await fetch("/productos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          // El stock se envía como número; el servidor decide si es válido.
+          body: JSON.stringify({ nombre: nombreInput.value, stock: Number(stockInput.value) }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          mostrarMensaje(data.error || "Error al registrar", true);
+          return;
+        }
+        nombreInput.value = "";
+        stockInput.value = "";
+        await consultarProductos();
+        mostrarMensaje(`Registrado: ${data.nombre} (stock ${data.stock})`);
       });
-      const data = await res.json();
-      if (!res.ok) {
-        mensajeEl.textContent = data.error || 'Error al registrar';
-        return;
-      }
-      mensajeEl.textContent = `Registrado: ${data.nombre} (stock ${data.stock})`;
-      nombreInput.value = '';
-      stockInput.value = '';
-      await consultarProductos();
-    });
 
-    btnConsultar.addEventListener('click', consultarProductos);
-    consultarProductos();
-  </script>
-</body>
+      btnConsultar.addEventListener("click", consultarProductos);
+      consultarProductos();
+    </script>
+  </body>
 </html>
